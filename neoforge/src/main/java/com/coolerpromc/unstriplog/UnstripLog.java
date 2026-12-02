@@ -31,7 +31,8 @@ public class UnstripLog {
         CommonClass.init();
         NeoForgeRegistryHelper.register(eventBus);
 
-        container.registerConfig(ModConfig.Type.COMMON, NeoForgeUnstripLogConfig.CONFIG_SPEC);
+        // NeoForge renamed ModConfig.Type.COMMON to LOCAL in 26.3; the explicit file name keeps existing configs in place.
+        container.registerConfig(ModConfig.Type.LOCAL, NeoForgeUnstripLogConfig.CONFIG_SPEC, Constants.MODID + "-common.toml");
         eventBus.addListener(NeoForgeUnstripLogConfig::onModConfigLoading);
         eventBus.addListener(NeoForgeUnstripLogConfig::onModConfigReloading);
 

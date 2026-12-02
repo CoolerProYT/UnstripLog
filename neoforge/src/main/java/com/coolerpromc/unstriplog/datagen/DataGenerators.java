@@ -21,7 +21,7 @@ public class DataGenerators {
         PackOutput packOutput = generator.getPackOutput();
 
         event.addProvider(new ModModelProvider(packOutput));
-        event.createReloadableRegistryObjects(new RegistrySetBuilder()
+        event.getDefaultPackGenerator().createReloadableRegistryObjects(new RegistrySetBuilder()
                 .add(RecipeProvider.asBootstrap(ModRecipeProvider::new))
                 .add(Registries.CONTEXT_INT_PROVIDER, ModContextIntProviders::bootstrap),
             Set.of("minecraft", Constants.MODID));
